@@ -14,14 +14,22 @@
   (TeX-master t)
   (TeX-engine 'luatex)
   :config
+  (defun config/latex-output-dir ()
+    (setq-local TeX-output-dir
+                (concat "build_"
+                        (file-name-base
+                         (TeX-master-file)))))
+  (add-hook 'LaTeX-mode-hook #'config/latex-output-dir)
+
   (add-to-list 'TeX-command-list
                '("LatexMk"
-                 "latexmk -pdflua -interaction=nonstopmode -shell-escape -bibtex %s"
+                 "latexmk -pdflua -interaction=nonstopmode -shell-escape -bibtex %(output-dir) %s"
                  TeX-run-TeX nil t
                  :help "Run latexmk with LuaLaTeX"))
+
   (add-to-list 'TeX-command-list
                '("LuaLatexMk"
-                 "latexmk -lualatex -file-line-error -interaction=nonstopmode -shell-escape -synctex=1 %s"
+                 "latexmk -lualatex -file-line-error -interaction=nonstopmode -shell-escape -synctex=1 %(output-dir) %s"
                  TeX-run-TeX nil t
                  :help "Run latexmk with LuaLaTeX"))
   (add-hook 'LaTeX-mode-hook (lambda () (setq-local TeX-command-default "LuaLatexMk"))))
