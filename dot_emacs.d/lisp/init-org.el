@@ -1,14 +1,13 @@
 ;;; init-org.el --- Custom org setup -*- lexical-binding: t -*-
 
-(defun my/org-setup-auto-fill ()
-  (setq-local fill-column 70)
-  (auto-fill-mode 1))
-
 (use-package org
   :ensure nil
   :defer t
 
-  :hook ((org-mode . my/org-setup-auto-fill)
+  :hook ((org-mode . (lambda ()
+                       (setq-local fill-column 70
+                                   auto-window-vscroll t)
+                       (auto-fill-mode 1)))
          (org-mode . hl-todo-mode)
          (org-mode . visual-line-mode))
   :bind
@@ -28,7 +27,6 @@
   (org-startup-folded nil)
   (org-tags-column 0)
   (org-image-actual-width nil)
-  ;; (org-pretty-entities t) ok, this is shit
   (org-refile-targets '((nil :maxlevel . 3)
                         (org-agenda-files :maxlevel . 3)))
   (org-refile-use-outline-path 'file)
@@ -198,6 +196,13 @@
   :bind (:map org-mode-map ("C-c u" . uniline-mode))
   :init
   (setq uniline-key-insert '("C-;")))
+
+(use-package pixel-scroll
+  :ensure nil
+  :defer t
+  :init
+  (with-eval-after-load 'org
+    (pixel-scroll-precision-mode 1)))
 
 (use-package org-draw
   :ensure t
