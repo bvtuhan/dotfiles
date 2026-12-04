@@ -14,8 +14,8 @@
 (push '(menu-bar-lines . 0) default-frame-alist)
 (push '(tool-bar-lines . 0) default-frame-alist)
 (push '(vertical-scroll-bars . nil) default-frame-alist)
-(setq menu-bar-mode nil
-      tool-bar-mode nil
+(menu-bar-mode -1)
+(setq tool-bar-mode nil
       scroll-bar-mode nil
       tooltip-mode nil)
 (setq frame-inhibit-implied-resize t
@@ -23,7 +23,12 @@
       site-run-file nil
       inhibit-default-init t
       read-process-output-max (* 4 1024 1024))
-(setq package-enable-at-startup nil)
+(setq package-enable-at-startup t
+      package-quickstart t
+      package-archives
+      '(("gnu" . "https://elpa.gnu.org/packages/")
+        ("nongnu" . "https://elpa.nongnu.org/nongnu/")
+        ("melpa" . "https://melpa.org/packages/")))
 (setq evil-want-integration t
       evil-want-keybinding nil
       evil-want-C-u-scroll t)

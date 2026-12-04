@@ -1,16 +1,7 @@
 ;;; init.el --- Vanilla Emacs Config -*- lexical-binding: t -*-
 
-(require 'package)
-(setq package-archives
-      '(("gnu" . "https://elpa.gnu.org/packages/")
-        ("nongnu" . "https://elpa.nongnu.org/nongnu/")
-        ("melpa" . "https://melpa.org/packages/")))
-(package-initialize)
-
-(unless package-archive-contents
-  (unless (package-read-all-archive-contents)
-    (package-refresh-contents)))
-
+(eval-when-compile
+  (require 'use-package))
 (require 'use-package)
 (setq use-package-always-ensure t)
 
@@ -18,16 +9,13 @@
 (require 'init-evil)
 (require 'init-general)
 
-(menu-bar-mode -1)
-(tool-bar-mode -1)
-(scroll-bar-mode -1)
-(tooltip-mode -1)
 (blink-cursor-mode 0)
-(setq make-backup-files nil)
-(setq inhibit-startup-message t)
-(setq initial-scratch-message "")
-(setq initial-major-mode 'text-mode)
-(setq find-file-visit-truename t) ;; follow always the actual target file
+(setq make-backup-files nil
+      create-lockfiles nil
+      inhibit-startup-message t
+      initial-scratch-message ""
+      initial-major-mode 'text-mode
+      find-file-visit-truename t) ;; follow always the actual target file
 
 ;; HACK: https://github.com/minad/consult/discussions/853
 (defun my/enable-line-numbers ()
@@ -43,6 +31,10 @@
               bidi-paragraph-direction 'left-to-right)
 (setq bidi-inhibit-bpa t
       redisplay-skip-fontification-on-input t
+      jit-lock-defer-time 0
+      idle-update-delay 1.0
+      inhibit-compacting-font-caches t
+      kill-do-not-save-duplicates t
       fast-but-imprecise-scrolling t
       auto-window-vscroll nil
       scroll-conservatively 101
@@ -51,6 +43,12 @@
       highlight-nonselected-windows nil
       vc-handled-backends '(Git)
       auto-revert-check-vc-info nil)
+
+;; Run GC when Emacs loses focus so active editing rarely pauses
+(add-function :after after-focus-change-function
+              (lambda ()
+                (unless (frame-focus-state)
+                  (garbage-collect))))
 
 ;; Temporarily raise GC threshold in minibuffer to prevent Vertico/Consult stutters
 (add-hook 'minibuffer-setup-hook
@@ -66,10 +64,12 @@
       read-process-output-max (* 4 1024 1024)
       ad-redefinition-action 'accept)
 (byte-compile-disable-warning 'obsolete)
-(add-hook 'emacs-startup-hook
-          (lambda ()
-            (save-place-mode 1)
-            (global-auto-revert-mode 1)))
+(run-with-idle-timer
+ 0.2 nil
+ (lambda ()
+   (save-place-mode 1)
+   (global-auto-revert-mode 1)
+   (global-so-long-mode 1)))
 (setq ring-bell-function 'ignore)
 (setq c-default-style "linux"
       c-basic-offset 4)
@@ -113,7 +113,8 @@
       (set-face-attribute 'default nil :family "Iosevka Fixed" :height 120)
     (set-face-attribute 'default nil :family "monospace" :height 120)))
 
-(my/set-font)
+(when (display-graphic-p)
+  (my/set-font))
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
  ;; If you edit it by hand, you could mess it up, so be careful.

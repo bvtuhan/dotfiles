@@ -7,8 +7,8 @@
   :custom
   (dape-cwd-function
    (lambda ()
-     (if (fboundp 'projectile-project-root)
-         (or (projectile-project-root) default-directory)
+     (if-let* ((proj (project-current)))
+         (project-root proj)
        default-directory)))
   :config
   (dape-breakpoint-global-mode +1)

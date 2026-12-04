@@ -21,8 +21,9 @@
 
 (use-package electric
   :ensure nil
+  :defer t
   :init
-  (electric-pair-mode 1)
+  (run-with-idle-timer 0.1 nil (lambda () (electric-pair-mode 1)))
   :custom
   (electric-pair-delete-adjacent-pairs t)
   (show-paren-delay 0)
@@ -48,13 +49,14 @@
 (use-package vertico
   :defer t
   :init
-  (defun my/enable-vertico-once ()
-    "Enable `vertico-mode' on first minibuffer invocation."
-    (remove-hook 'minibuffer-setup-hook #'my/enable-vertico-once)
+  (defun my/enable-vertico-once (orig-fn &rest args)
+    "Enable `vertico-mode' on first `completing-read' invocation."
+    (advice-remove 'completing-read-default #'my/enable-vertico-once)
+    (advice-remove 'completing-read-multiple #'my/enable-vertico-once)
     (vertico-mode 1)
-    (when (fboundp 'vertico--exhibit)
-      (vertico--setup)))
-  (add-hook 'minibuffer-setup-hook #'my/enable-vertico-once -90)
+    (apply #'vertico--advice orig-fn args))
+  (advice-add 'completing-read-default :around #'my/enable-vertico-once)
+  (advice-add 'completing-read-multiple :around #'my/enable-vertico-once)
   :bind
   (:map vertico-map
         ("C-j" . vertico-next)
@@ -157,6 +159,7 @@
 ;;   LSP
 ;; completion-at-point-functions
 (use-package cape
+  :defer t
   :custom
   (cape-dabbrev-buffer-function #'current-buffer)
   :init
@@ -179,12 +182,12 @@
   (add-hook 'LaTeX-mode-hook #'custom/latex-completion-setup)
   (add-hook 'prog-mode-hook #'custom/prog-completion-setup)
   (add-hook 'sly-mode-hook #'custom/sly-completion-setup t)
-  :config
   (with-eval-after-load 'eglot
     (advice-add #'eglot-completion-at-point
                 :around #'cape-wrap-nonexclusive)))
 
 (use-package orderless
+  :defer t
   :custom
   (completion-styles '(orderless basic))
   (completion-category-defaults nil)

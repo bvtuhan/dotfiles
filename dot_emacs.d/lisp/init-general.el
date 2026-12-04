@@ -25,9 +25,11 @@
 ;;       (evil-global-set-key 'normal (kbd "z=") #'x-func)))
 
 (use-package which-key
-  :init (which-key-mode)
-  :config
-  (setq which-key-idle-delay 0.3))
+  :ensure nil
+  :defer t
+  :init
+  (setq which-key-idle-delay 0.3)
+  (run-with-idle-timer 0.3 nil (lambda () (which-key-mode 1))))
 
 (global-set-key (kbd "<escape>") 'keyboard-quit)
 (with-eval-after-load 'transient
@@ -107,7 +109,7 @@
     "sp" '((lambda ()
              (interactive)
              (consult-ripgrep
-              (if-let ((project (project-current)))
+              (if-let* ((project (project-current)))
                   (project-root project)
                 default-directory)))
            :which-key "Search project")
@@ -132,7 +134,7 @@
     "sM" '(consult-global-mark :which-key "Search global marks")
     "sR" '(consult-register :which-key "Search registers")
 
-    "sc" '(consult-command :which-key "Search commands")
+    "sc" '(consult-mode-command :which-key "Search commands")
     "se" '(consult-isearch-history :which-key "Search isearch history")
     "sy" '(consult-yank-pop :which-key "Search kill ring")
 
@@ -156,12 +158,11 @@
     "fp" '((lambda ()
              (interactive)
              (find-file user-emacs-directory))
-           :which-key "Open private configuration in new window")
+           :which-key "Open private configuration")
     "fP" '((lambda ()
              (interactive)
-             (find-file-other-window user-emacs-directory)
-             (find-file user-emacs-directory))
-           :which-key "Open private configuration")
+             (find-file-other-window user-emacs-directory))
+           :which-key "Open private configuration in new window")
 
     "fn" '((lambda ()
              (interactive)

@@ -2,10 +2,11 @@
 
 (use-package doom-modeline
   :ensure t
-  :hook ((after-init . doom-modeline-mode)
-         (doom-modeline-mode . size-indication-mode)
+  :defer t
+  :hook ((doom-modeline-mode . size-indication-mode)
          (doom-modeline-mode . column-number-mode))
   :init
+  (run-with-idle-timer 0.05 nil (lambda () (doom-modeline-mode 1)))
   (unless after-init-time
     (setq-default mode-line-format nil))
   (setq projectile-dynamic-mode-line nil)
