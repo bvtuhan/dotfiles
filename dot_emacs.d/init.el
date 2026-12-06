@@ -30,12 +30,14 @@
 (setq-default bidi-display-reordering 'left-to-right
               bidi-paragraph-direction 'left-to-right)
 (setq bidi-inhibit-bpa t
-      redisplay-skip-fontification-on-input t
-      jit-lock-defer-time 0
+      ;; Keep synchronous fontification so pixel-scroll-precision-mode
+      ;; does not leave multi-line Org blocks unfontified.
+      redisplay-skip-fontification-on-input nil
+      jit-lock-defer-time nil
       idle-update-delay 1.0
       inhibit-compacting-font-caches t
       kill-do-not-save-duplicates t
-      fast-but-imprecise-scrolling t
+      fast-but-imprecise-scrolling nil
       auto-window-vscroll nil
       scroll-conservatively 101
       scroll-margin 0
