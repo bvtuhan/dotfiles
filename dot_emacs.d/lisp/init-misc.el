@@ -43,6 +43,10 @@
          "#+CATEGORIES[]: \n"
          "#+WEIGHT: 10\n"
          "#+SLUG: \n"
+         "#+aliases[]: \n"
+         "#+aliases[]:\n"
+         "#+unlisted: true\n"
+         "#+password: \n"
          "#+bibliography: references.bib\n\n\n"
          "* References\n"
          "#+print_bibliography:"))))
