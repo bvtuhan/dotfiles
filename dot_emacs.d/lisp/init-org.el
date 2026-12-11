@@ -82,49 +82,82 @@
   ;;  Use these only if you are using pdfLaTeX to compile:
   ;;  \\usepackage[utf8]{inputenc}
   ;;  \\usepackage[T1]{fontenc}
+  (require 'ox-latex)
+
+  (setq org-latex-classes
+        (assoc-delete-all "lua-article" org-latex-classes))
+
   (add-to-list
    'org-latex-classes
    '("lua-article"
      "\\documentclass[11pt,a4paper]{article}
+
+% fonts and language
 \\usepackage{fontspec}
 \\usepackage[english]{babel}
-\\usepackage{fixltx2e}
+\\setmainfont{TeX Gyre Pagella}
+\\usepackage{microtype}
+
+% page layout and paragraph formatting
+\\usepackage[margin=1.1in]{geometry}
+\\usepackage[skip=0.6em,indent=0pt]{parskip}
+\\usepackage{ragged2e}
+\\AtBeginDocument{\\RaggedRight}
+\\linespread{1.1}
+
+% colors
+\\usepackage[table]{xcolor}
+\\definecolor{bg}{rgb}{0.95,0.95,0.95}
+
+% graphics and figures
 \\usepackage{graphicx}
-\\usepackage{longtable}
 \\usepackage{float}
 \\usepackage{wrapfig}
 \\usepackage{rotating}
-\\usepackage[normalem]{ulem}
+\\usepackage{subcaption}
+
+% tables
+\\usepackage{longtable}
+\\usepackage{arydshln}
+
+% mathematics and symbols
 \\usepackage{amsmath}
+\\usepackage{amssymb}
 \\usepackage{textcomp}
 \\usepackage{marvosym}
 \\usepackage{wasysym}
-\\usepackage{amssymb}
-\\usepackage{hyperref}
-\\usepackage{color}
-\\usepackage{enumerate}
+
+% algorithms
+\\usepackage{algorithm}
+
+% text formatting
+\\usepackage[normalem]{ulem}
 \\usepackage[inline]{enumitem}
-\\definecolor{bg}{rgb}{0.95,0.95,0.95}
+\\usepackage{csquotes}
+
+% tikZ
+\\usepackage{tikz}
+\\usetikzlibrary{shapes,arrows,automata,quotes}
+
+% custom commands
+\\newcommand{\\point}[1]{\\noindent\\textbf{#1}}
+
+% typography
 \\tolerance=1000
+
+% org export packages
 [NO-DEFAULT-PACKAGES]
 [PACKAGES]
-[EXTRA]
-\\linespread{1.1}
-\\hypersetup{pdfborder=0 0 0}"
+
+% hyperlinks
+\\usepackage{hyperref}
+\\hypersetup{hidelinks}
+
+[EXTRA]"
      ("\\section{%s}" . "\\section*{%s}")
      ("\\subsection{%s}" . "\\subsection*{%s}")
      ("\\subsubsection{%s}" . "\\subsubsection*{%s}")
      ("\\paragraph{%s}" . "\\paragraph*{%s}")))
-
-  (setq org-todo-keywords
-        '((sequence "TODO(t)" "PROJ(p)" "LOOP(r)" "STRT(s)" "WAIT(w)" "HOLD(h)" "IDEA(i)"
-                    "|"
-                    "DONE(d)" "KILL(k)")
-          (sequence "[ ](T)" "[-](S)" "[?](W)"
-                    "|"
-                    "[X](D)")
-          (sequence "|"
-                    "OKAY(o)" "YES(y)" "NO(n)")))
 
   (setq org-todo-keyword-faces
         '(("[-]"  . warning)

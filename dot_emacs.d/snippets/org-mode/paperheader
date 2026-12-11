@@ -1,33 +1,23 @@
 # -*- mode: snippet -*-
 # name: org paper header
 # key: paperheader
-# condition: t
 # --
-#+title:       ${1:Title}
-#+subtitle:    ${2:Subtitle}
-#+AUTHOR:      ${3:Author} @@latex:\\\\[0.4em]\href{mailto:${4:Mail}}{\texttt{${5:Mail}}}@@
-#+OPTIONS: email:nil
+#+TITLE:       ${1:Title}
+#+SUBTITLE:    ${2:Subtitle}
+#+DESCRIPTION: ${3:Description}
+#+AUTHOR:      ${4:Author}
+#+EMAIL:       ${5:Email}
 #+DATE:        {{{time(%Y-%m-%d)}}}
-#+description: ${6:Description}
 #+LANGUAGE:    en
-#+OPTIONS:   H:3 num:t toc:nil \n:nil @:t ::t |:t ^:t -:t f:t *:t <:t ^:nil _:nil
-#+OPTIONS:   H:3 num:nil
-#+STARTUP:   showall
-#+STARTUP:   align
+
+#+OPTIONS: H:3 num:nil toc:nil email:t author:t
+#+OPTIONS: \n:nil ^:nil _:nil
+#+STARTUP: showall align
+
 #+LATEX_COMPILER: lualatex
 #+LATEX_CLASS: lua-article
-#+latex_class_options: [a4paper,11pt]
-#+LATEX_HEADER: \usepackage[table]{xcolor}
-#+LATEX_HEADER: \usepackage[margin=0.9in,bmargin=1.0in,tmargin=1.0in]{geometry}
-#+LATEX_HEADER: \usepackage{algorithm}
-#+LATEX_HEADER: \usepackage{arydshln}
-#+LATEX_HEADER: \usepackage{subcaption}
-#+LATEX_HEADER: \newcommand{\point}[1]{\noindent \textbf{#1}}
-#+LATEX_HEADER: \usepackage{hyperref}
-#+LATEX_HEADER: \usepackage{csquotes}
-#+LaTeX_HEADER: \usepackage{tikz}
-#+LaTeX_HEADER: \usetikzlibrary{shapes,arrows,automata,quotes}
-#+bibliography: references.bib
-#+cite_export: biblatex
+
+#+BIBLIOGRAPHY: references.bib
+#+CITE_EXPORT: biblatex
 
 $0
