@@ -205,10 +205,11 @@
     (pixel-scroll-precision-mode 1)))
 
 (use-package org-draw
-  :ensure t
+  :ensure nil
+  :load-path "org-draw"
   :defer t
   :after org
-  :commands (org-draw org-draw-edit org-draw-setup)
+  :commands (org-draw org-draw-edit org-draw-setup org-draw-server-start org-draw-server-stop)
   :bind (:map org-mode-map
               ("C-c d d" . org-draw)
               ("C-c d e" . org-draw-edit)
