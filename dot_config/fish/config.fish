@@ -1,6 +1,7 @@
 source /usr/share/cachyos-fish-config/cachyos-config.fish
 
 set -gx PYENV_ROOT $HOME/.pyenv
+set -gx _JAVA_AWT_WM_NONREPARENTING 1 # ghidra workaround
 
 fish_add_path $PYENV_ROOT/bin
 fish_add_path ~/.config/emacs/bin
