@@ -36,8 +36,11 @@
          "#+TITLE: " title "\n"
          "#+AUTHOR:    bvtuhan\n"
          "#+EMAIL:     jjackson.stormm@gmail.com\n"
+         "#+SUBTITLE: \n"
          "#+DESCRIPTION: \n"
          ;; "#+DATE: {{{time(%Y-%m-%d)}}}\n" Hugo does not support dynamic date insertion
+         "#+DATE: 20YY-MM-DD \n"
+         "#+LANGUAGE: en \n"
          "#+DRAFT: false\n"
          "#+TAGS[]: \n"
          "#+CATEGORIES[]: \n"
