@@ -67,10 +67,6 @@
     (other-window 1)
     (eshell))
 
-  (defun custom/consult-ripgrep-directory (directory)
-    (interactive "DSearch directory: ")
-    (consult-ripgrep directory))
-
   (defun revert-buffer-no-confirm ()
     "Revert the current buffer without confirmation."
     (interactive)
@@ -92,20 +88,16 @@
     (switch-to-buffer (get-buffer-create "*scratch*")))
 
   (my/leader-keys
-    "SPC" '(custom/open-eshell-horizontal :which-key "Open eshell in a vertical window") ;; cargo-cult for me
-    "x"   '(custom/switch-to-scratch-buffer :which-key "Open scratch buffer")
-    "."   '(find-file :which-key "Find file")
-    ","   '(consult-buffer :which-key "Switch buffer")
-    "/"   '(custom/consult-ripgrep-directory :which-key "Search directory")
-    ":"   '(consult-ripgrep :which-key "Fuzzy search")
+    "/" '(custom/open-eshell-horizontal :which-key "Open eshell in a vertical window") ;; cargo-cult for me
+    "x" '(custom/switch-to-scratch-buffer :which-key "Open scratch buffer")
 
+    ;; search with consult
     "s"   '(:ignore t :which-key "search")
     "ss" '(consult-line :which-key "Search current buffer")
     "sS" '(consult-line-multi :which-key "Search all buffers")
     "so" '(consult-outline :which-key "Search outline")
     "si" '(consult-imenu :which-key "Search imenu")
     "sI" '(consult-imenu-multi :which-key "Search imenu all buffers")
-
     "sp" '((lambda ()
              (interactive)
              (consult-ripgrep
@@ -113,31 +105,26 @@
                   (project-root project)
                 default-directory)))
            :which-key "Search project")
-
     "sd" '((lambda ()
              (interactive)
              (consult-ripgrep
               (read-directory-name "Search directory: ")))
-           :which-key "Search directory"
-           )
-
+           :which-key "Search directory")
     "sg" '(consult-grep :which-key "Grep")
     "sf" '(consult-find :which-key "Find file in directory")
     "sF" '(consult-locate :which-key "Locate file")
-
     "sr" '(consult-ripgrep :which-key "Ripgrep")
     "sk" '(consult-keep-lines :which-key "Keep matching lines")
     "su" '(consult-focus-lines :which-key "Focus matching lines")
-
     "sh" '(consult-history :which-key "Search minibuffer history")
     "sm" '(consult-mark :which-key "Search marks")
     "sM" '(consult-global-mark :which-key "Search global marks")
     "sR" '(consult-register :which-key "Search registers")
-
     "sc" '(consult-mode-command :which-key "Search commands")
     "se" '(consult-isearch-history :which-key "Search isearch history")
     "sy" '(consult-yank-pop :which-key "Search kill ring")
 
+    ;; buffer-management
     "b" '(:ignore t :which-key "Buffer")
     "bb" '(consult-buffer :which-key "consult-buffer")
     "b[" '(previous-buffer :which-key "Previous buffer")
@@ -148,6 +135,7 @@
     "br" '(revert-buffer-no-confirm :which-key "Revert buffer")
     "bK" '(kill-other-buffers :which-key "Kill other buffers")
 
+    ;; file-management
     "f" '(:ignore t :which-key "file")
     "ff" '(find-file :which-key "Find file")
     "fs" '(save-buffer :which-key "Save buffer")
@@ -179,8 +167,11 @@
              (find-file "~/bvtuhan.github.io/"))
            :which-key "Open the blog directory")
 
+
+    ;; evil-window, see `''motion' part for the rest
     "w" '(evil-window-map :which-key "window")
 
+    ;; debugger
     "d"  '(:ignore t :which-key "debug")
     "dd" '(dape :which-key "Start debugger")
     "db" '(dape-breakpoint-toggle :which-key "Toggle breakpoint")
@@ -197,6 +188,7 @@
     "dx" '(dape-evaluate-expression :which-key "Evaluate")
     "dw" '(dape-watch-dwim :which-key "Watch")
 
+    ;; live share/collab
     "l"  '(:ignore t :wk "live share/collab")
     "lb" '(crdt-switch-to-buffer :wk "switch to shared buffer")
     "lc" '(crdt-connect :wk "connect to session")
@@ -215,6 +207,7 @@
     "l]" '(crdt-goto-next-user :wk "next user's cursor")
     "l[" '(crdt-goto-prev-user :wk "previous user's cursor")
 
+    ;; programming buffer management
     "c"   '(:ignore t :which-key "code")
     "ca" '(eglot-code-actions :which-key "LSP execute code action")
     "cr" '(eglot-rename :which-key "LSP rename")
@@ -228,6 +221,7 @@
     "cw" '(delete-trailing-whitespace :which-key "Delete trailing whitespace")
     "cx" '(flycheck-list-errors :which-key "List errors")
 
+    ;; quit
     "q" '(:ignore t :which-key "quit")
     "qq" '(save-buffers-kill-terminal :which-key "Quit Emacs"))
 
