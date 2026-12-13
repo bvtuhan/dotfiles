@@ -77,20 +77,16 @@
         org-latex-pdf-process
         '("latexmk -pdflua -interaction=nonstopmode -shell-escape -bibtex %f")
         org-cite-export-processors '((latex biblatex)))
-  (unless (boundp 'org-latex-classes)
-    (setq org-latex-classes nil))
   ;;  Use these only if you are using pdfLaTeX to compile:
   ;;  \\usepackage[utf8]{inputenc}
   ;;  \\usepackage[T1]{fontenc}
-  (require 'ox-latex)
-
-  (setq org-latex-classes
-        (assoc-delete-all "lua-article" org-latex-classes))
-
-  (add-to-list
-   'org-latex-classes
-   '("lua-article"
-     "\\documentclass[11pt,a4paper]{article}
+  (with-eval-after-load 'ox-latex
+    (setq org-latex-classes
+          (assoc-delete-all "lua-article" org-latex-classes))
+    (add-to-list
+     'org-latex-classes
+     '("lua-article"
+       "\\documentclass[11pt,a4paper]{article}
 
 % fonts and language
 \\usepackage{fontspec}
@@ -154,10 +150,10 @@
 \\hypersetup{hidelinks}
 
 [EXTRA]"
-     ("\\section{%s}" . "\\section*{%s}")
-     ("\\subsection{%s}" . "\\subsection*{%s}")
-     ("\\subsubsection{%s}" . "\\subsubsection*{%s}")
-     ("\\paragraph{%s}" . "\\paragraph*{%s}")))
+       ("\\section{%s}" . "\\section*{%s}")
+       ("\\subsection{%s}" . "\\subsection*{%s}")
+       ("\\subsubsection{%s}" . "\\subsubsection*{%s}")
+       ("\\paragraph{%s}" . "\\paragraph*{%s}"))))
 
   (setq org-todo-keyword-faces
         '(("[-]"  . warning)

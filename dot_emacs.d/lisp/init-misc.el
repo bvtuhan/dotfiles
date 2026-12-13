@@ -5,6 +5,8 @@
 ;;; Code:
 
 (use-package copilot
+  :ensure t
+  :defer t
   :bind (:map copilot-completion-map
               ("<tab>"   . copilot-accept-completion)
               ("TAB"     . copilot-accept-completion)
@@ -47,7 +49,6 @@
          "#+WEIGHT: 10\n"
          "#+SLUG: \n"
          "#+aliases[]: \n"
-         "#+aliases[]:\n"
          "#+unlisted: true\n"
          "#+password: \n"
          "#+bibliography: references.bib\n\n\n"
@@ -71,22 +72,7 @@
   :defer t
   :commands (ace-window))
 
-;; formatter
 (add-hook 'before-save-hook #'delete-trailing-whitespace)
-(use-package apheleia
-  :ensure t
-  :defer t
-  :init
-  (defun my/enable-apheleia-once ()
-    "Enable `apheleia-global-mode' when the first file is opened."
-    (remove-hook 'find-file-hook #'my/enable-apheleia-once)
-    (apheleia-global-mode 1))
-  (add-hook 'find-file-hook #'my/enable-apheleia-once)
-  :config
-  (setf (alist-get 'clang-format apheleia-formatters)
-        '("clang-format" "--style={BasedOnStyle: LLVM, IndentWidth: 4, TabWidth: 4, UseTab: Never}"))
-  (add-hook 'TeX-mode-hook (lambda () (apheleia-mode -1)))
-  (add-hook 'LaTeX-mode-hook (lambda () (apheleia-mode -1))))
 
 (use-package pdf-tools
   :if (display-graphic-p)

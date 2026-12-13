@@ -42,9 +42,6 @@
   ;; GLOBAL KEYBINDINGS HERE
   (general-nmap
     :states 'motion
-    "gr" #'xref-find-references
-    "gd" #'xref-find-definitions
-    "gi" #'eglot-find-implementation
     "K"  #'eldoc-doc-buffer)
 
   (general-define-key
@@ -170,56 +167,6 @@
 
     ;; evil-window, see `''motion' part for the rest
     "w" '(evil-window-map :which-key "window")
-
-    ;; debugger
-    "d"  '(:ignore t :which-key "debug")
-    "dd" '(dape :which-key "Start debugger")
-    "db" '(dape-breakpoint-toggle :which-key "Toggle breakpoint")
-    "dB" '(dape-breakpoint-remove-all :which-key "Remove all breakpoints")
-    "dc" '(dape-continue :which-key "Continue")
-    "dn" '(dape-next :which-key "Next")
-    "ds" '(dape-step-in :which-key "Step in")
-    "do" '(dape-step-out :which-key "Step out")
-    "dr" '(dape-restart :which-key "Restart")
-    "dq" '(dape-quit :which-key "Quit")
-    "dD" '(dape-disconnect-quit :which-key "Disconnect")
-    "di" '(dape-info :which-key "Info")
-    "dR" '(dape-repl :which-key "REPL")
-    "dx" '(dape-evaluate-expression :which-key "Evaluate")
-    "dw" '(dape-watch-dwim :which-key "Watch")
-
-    ;; live share/collab
-    "l"  '(:ignore t :wk "live share/collab")
-    "lb" '(crdt-switch-to-buffer :wk "switch to shared buffer")
-    "lc" '(crdt-connect :wk "connect to session")
-    "ld" '(crdt-disconnect :wk "disconnect")
-    "lf" '(crdt-follow-user :wk "follow user's cursor")
-    "lF" '(crdt-stop-follow :wk "stop following")
-    "lg" '(crdt-goto-user :wk "goto user's cursor")
-    "li" '(crdt-list-buffers :wk "list shared buffers")
-    "lk" '(crdt-kill-user :wk "kick user")
-    "ll" '(crdt-list-sessions :wk "list sessions")
-    "ls" '(crdt-share-buffer :wk "share current buffer")
-    "lS" '(crdt-stop-share-buffer :wk "stop sharing buffer")
-    "lu" '(crdt-list-users :wk "list users")
-    "lx" '(crdt-stop-session :wk "stop session")
-    "ly" '(crdt-copy-url :wk "copy session URL")
-    "l]" '(crdt-goto-next-user :wk "next user's cursor")
-    "l[" '(crdt-goto-prev-user :wk "previous user's cursor")
-
-    ;; programming buffer management
-    "c"   '(:ignore t :which-key "code")
-    "ca" '(eglot-code-actions :which-key "LSP execute code action")
-    "cr" '(eglot-rename :which-key "LSP rename")
-    "cf" '(eglot-format :which-key "Format buffer/region")
-    "cd" '(xref-find-definitions :which-key "Jump to definition")
-    "cD" '(xref-find-references :which-key "Jump to references")
-    "ci" '(eglot-find-implementation :which-key "Find implementations")
-    "ck" '(eldoc-doc-buffer :which-key "Jump to documentation")
-    "cc" '(compile :which-key "Compile")
-    "cC" '(recompile :which-key "Recompile")
-    "cw" '(delete-trailing-whitespace :which-key "Delete trailing whitespace")
-    "cx" '(flycheck-list-errors :which-key "List errors")
 
     ;; quit
     "q" '(:ignore t :which-key "quit")

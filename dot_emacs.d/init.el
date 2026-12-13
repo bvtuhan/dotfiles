@@ -87,16 +87,15 @@
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
  '(package-selected-packages
-   '(ace-window adaptive-wrap apheleia cape centaur-tabs cider citar
-                clojure-ts-mode consult copilot corfu-terminal crdt
-                dape dired-sidebar dired-subtree diredfl dirvish
-                doom-modeline edraw evil-collection evil-goggles
-                evil-org evil-tex flycheck-eglot flycheck-posframe
-                general hl-todo iscroll jinx marginalia orderless
-                org-contrib org-download org-draw org-fragtog
-                org-modern org-noter pdf-tools rustic sly undo-fu
-                undo-fu-session uniline verilog-ext vertico vhdl-ext
-                yasnippet-snippets yellowbeans-theme zig-mode))
+   '(ace-window adaptive-wrap auctex cape centaur-tabs citar consult
+                copilot corfu corfu-terminal dired-sidebar
+                dired-subtree diredfl dirvish doom-modeline evil
+                evil-collection evil-goggles evil-org evil-tex general
+                hl-todo jinx marginalia markdown-mode nerd-icons
+                orderless org-contrib org-download org-fragtog
+                org-noter pdf-tools sly undo-fu undo-fu-session
+                uniline vertico yasnippet yasnippet-snippets
+                yellowbeans-theme))
  '(package-vc-selected-packages
    '((yellowbeans-theme :url
                         "https://github.com/bvtuhan/yellowbeans-theme-emacs"))))
@@ -124,22 +123,17 @@
  ;; If there is more than one, they won't work right.
  )
 
-(with-eval-after-load 'project
-  (add-to-list 'project-vc-extra-root-markers "Cargo.toml"))
-
 (require 'init-completion)
-(require 'init-dape)
 (require 'init-dired)
 (require 'init-doom-modeline)
-(require 'init-eglot)
-(require 'init-flycheck)
 (require 'init-hl-todo)
-(require 'init-langs) ;; goto this file to enable/disable languages
+(require 'init-lisp)
+(require 'init-markdown)
 (require 'init-misc)
 (require 'init-org)
-(require 'init-remote)
 (require 'init-spellcheck)
 (require 'init-startup)
+(require 'init-tex)
 
 (provide 'init)
 ;;; init.el ends here

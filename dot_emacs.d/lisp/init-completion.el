@@ -181,10 +181,7 @@
 
   (add-hook 'LaTeX-mode-hook #'custom/latex-completion-setup)
   (add-hook 'prog-mode-hook #'custom/prog-completion-setup)
-  (add-hook 'sly-mode-hook #'custom/sly-completion-setup t)
-  (with-eval-after-load 'eglot
-    (advice-add #'eglot-completion-at-point
-                :around #'cape-wrap-nonexclusive)))
+  (add-hook 'sly-mode-hook #'custom/sly-completion-setup t))
 
 (use-package orderless
   :defer t
