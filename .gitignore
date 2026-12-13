@@ -1,3 +1,4 @@
 # Keep custom org-draw fork private (only canvas.html is tracked)
 dot_emacs.d/org-draw/*
 !dot_emacs.d/org-draw/canvas.html
+dot_config/nvim/nvim.log
