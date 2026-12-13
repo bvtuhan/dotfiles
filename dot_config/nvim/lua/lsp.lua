@@ -66,11 +66,6 @@ local servers = {
     filetypes = { "zig", "zir" },
     root_markers = { "build.zig", "zls.json", ".git" },
   },
-  ocamllsp = {
-    cmd = { "ocamllsp" },
-    filetypes = { "ocaml", "ocaml.interface", "dune" },
-    root_markers = { "dune-project", ".git" },
-  },
 }
 
 local ok_blink, blink = pcall(require, "blink.cmp")

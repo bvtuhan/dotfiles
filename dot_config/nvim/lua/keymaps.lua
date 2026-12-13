@@ -81,6 +81,38 @@ local function delete_trailing_whitespace()
   vim.fn.winrestview(view)
 end
 
+local function find_file()
+  local dir
+  if vim.bo.filetype == "dired" and vim.g.current_dired_path and vim.g.current_dired_path ~= "" then
+    dir = vim.g.current_dired_path
+  else
+    dir = vim.fn.expand("%:p:h")
+    if dir == "" then
+      dir = vim.fn.getcwd()
+    end
+  end
+  if not vim.endswith(dir, "/") then
+    dir = dir .. "/"
+  end
+  vim.ui.input({ prompt = "Find file: ", default = dir, completion = "file" }, function(input)
+    if not input or input == "" then
+      return
+    end
+    local target = vim.fs.normalize(vim.fn.expand(input))
+    if vim.fn.isdirectory(target) == 1 then
+      local ok, dired = pcall(require, "dired")
+      if ok then
+        dired.open(target)
+      else
+        vim.cmd.edit(vim.fn.fnameescape(target))
+      end
+      return
+    end
+    vim.fn.mkdir(vim.fs.dirname(target), "p")
+    vim.cmd.edit(vim.fn.fnameescape(target))
+  end)
+end
+
 local function explore_dir(path, vertical)
   return function()
     local expanded = vim.fn.expand(path)
@@ -158,18 +190,7 @@ map("n", "<leader>bl", "<C-^>", { silent = true, desc = "Last buffer" })
 map("n", "<leader>br", "<Cmd>edit!<CR>", { silent = true, desc = "Revert buffer" })
 map("n", "<leader>bK", kill_other_buffers, { desc = "Kill other buffers" })
 
-map("n", "<leader>ff", function()
-  local dir = vim.fn.expand("%:p:h")
-  if dir == "" then
-    dir = vim.fn.getcwd()
-  end
-  local ok, dired = pcall(require, "dired")
-  if ok then
-    dired.open(dir)
-  else
-    vim.cmd("Dired")
-  end
-end, { silent = true, desc = "Open dired" })
+map("n", "<leader>ff", find_file, { silent = true, desc = "Find file" })
 map("n", "<leader>fs", "<Cmd>write<CR>", { silent = true, desc = "Save buffer" })
 map("n", "<leader>fS", "<Cmd>wall<CR>", { silent = true, desc = "Save all buffers" })
 map("n", "<leader>fp", explore_dir(vim.fn.stdpath("config"), false), { desc = "Open config" })
