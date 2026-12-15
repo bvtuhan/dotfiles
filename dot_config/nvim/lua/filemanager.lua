@@ -15,12 +15,32 @@ display.flush_buffer = function()
   return orig_flush()
 end
 
+local left_dired_buf = nil
+local left_dired_path = nil
+
+local function find_dired_buf(dir)
+  if not dir or dir == "" then
+    return nil
+  end
+  local norm = vim.fs.normalize(dir)
+  for _, b in ipairs(vim.api.nvim_list_bufs()) do
+    if vim.api.nvim_buf_is_valid(b) and vim.bo[b].filetype == "dired" then
+      local bdir = vim.b[b].dired_path
+      if bdir and vim.fs.normalize(bdir) == norm then
+        return b
+      end
+    end
+  end
+  return nil
+end
+
 local orig_init_dired = dired_core.init_dired
 dired_core.init_dired = function(...)
   local res = orig_init_dired(...)
-  vim.bo.bufhidden = "hide"
-  vim.bo.buflisted = true
-  vim.b.dired_path = vim.g.current_dired_path
+  local buf = vim.api.nvim_get_current_buf()
+  vim.bo[buf].bufhidden = "hide"
+  vim.bo[buf].buflisted = true
+  vim.b[buf].dired_path = vim.g.current_dired_path
   return res
 end
 
@@ -270,15 +290,16 @@ local function toggle_sidebar()
 end
 
 local group = vim.api.nvim_create_augroup("UserDired", { clear = true })
-local last_dired_buf = nil
-local last_dired_path = nil
 
 vim.api.nvim_create_autocmd("BufLeave", {
   group = group,
   callback = function(args)
     if vim.bo[args.buf].filetype == "dired" then
-      last_dired_buf = args.buf
-      last_dired_path = vim.b[args.buf].dired_path or vim.g.current_dired_path
+      left_dired_buf = args.buf
+      left_dired_path = vim.b[args.buf].dired_path or vim.g.current_dired_path
+    else
+      left_dired_buf = nil
+      left_dired_path = nil
     end
   end,
 })
@@ -295,13 +316,28 @@ vim.api.nvim_create_autocmd("BufEnter", {
           pcall(vim.api.nvim_set_current_dir, dir)
         end
       end
-      last_dired_buf = buf
-      last_dired_path = vim.g.current_dired_path
-    elseif vim.bo[buf].buftype == "" and last_dired_buf and vim.api.nvim_buf_is_valid(last_dired_buf) then
-      if not vim.b[buf].parent_dired_buf then
-        vim.b[buf].parent_dired_buf = last_dired_buf
-        vim.b[buf].parent_dired_path = last_dired_path
-        pcall(vim.fn.setreg, "#", last_dired_buf)
+    elseif vim.bo[buf].buftype == "" then
+      local name = vim.api.nvim_buf_get_name(buf)
+      if name ~= "" then
+        local file_dir = vim.fs.normalize(vim.fn.fnamemodify(name, ":p:h"))
+        if
+          left_dired_buf
+          and vim.api.nvim_buf_is_valid(left_dired_buf)
+          and vim.bo[left_dired_buf].filetype == "dired"
+          and left_dired_path
+          and vim.fs.normalize(left_dired_path) == file_dir
+        then
+          vim.b[buf].parent_dired_buf = left_dired_buf
+          vim.b[buf].parent_dired_path = file_dir
+          pcall(vim.fn.setreg, "#", left_dired_buf)
+        else
+          local existing = find_dired_buf(file_dir)
+          vim.b[buf].parent_dired_buf = existing
+          vim.b[buf].parent_dired_path = file_dir
+          if existing then
+            pcall(vim.fn.setreg, "#", existing)
+          end
+        end
       end
     end
   end,
@@ -315,8 +351,6 @@ vim.api.nvim_create_autocmd("FileType", {
     vim.bo[buf].bufhidden = "hide"
     vim.bo[buf].buflisted = true
     vim.b[buf].dired_path = vim.g.current_dired_path
-    last_dired_buf = buf
-    last_dired_path = vim.g.current_dired_path
     record_history(vim.g.current_dired_path)
 
     local function bmap(mode, lhs, rhs, opts)

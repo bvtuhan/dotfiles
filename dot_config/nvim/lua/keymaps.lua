@@ -50,6 +50,12 @@ local function kill_current_buffer()
   if ft ~= "dired" and vim.bo[buf].buftype == "" then
     local target_buf = vim.b[buf].parent_dired_buf
     local target_path = vim.b[buf].parent_dired_path
+    if not target_path or target_path == "" then
+      local name = vim.api.nvim_buf_get_name(buf)
+      if name ~= "" then
+        target_path = vim.fn.fnamemodify(name, ":p:h")
+      end
+    end
     if target_buf and vim.api.nvim_buf_is_valid(target_buf) and vim.bo[target_buf].filetype == "dired" then
       vim.api.nvim_set_current_buf(target_buf)
       pcall(vim.api.nvim_buf_delete, buf, {})
@@ -204,8 +210,17 @@ map("n", "<leader>w", "<C-w>", { remap = true, desc = "Window" })
 map({ "n", "v" }, "<leader>ca", vim.lsp.buf.code_action, { desc = "Code action" })
 map("n", "<leader>cr", vim.lsp.buf.rename, { desc = "LSP rename" })
 map({ "n", "v" }, "<leader>cf", function()
-  vim.lsp.buf.format({ async = true })
+  local ok_conform, conform = pcall(require, "conform")
+  if ok_conform then
+    conform.format({ async = true, lsp_format = "fallback" })
+  else
+    vim.lsp.buf.format({ async = true })
+  end
 end, { desc = "Format buffer" })
+map("n", "<leader>ch", function()
+  local enabled = vim.lsp.inlay_hint.is_enabled({ bufnr = 0 })
+  vim.lsp.inlay_hint.enable(not enabled, { bufnr = 0 })
+end, { desc = "Toggle inlay hints" })
 map("n", "<leader>cd", vim.lsp.buf.definition, { desc = "Jump to definition" })
 map("n", "<leader>cD", vim.lsp.buf.references, { desc = "Jump to references" })
 map("n", "<leader>ci", vim.lsp.buf.implementation, { desc = "Find implementations" })
