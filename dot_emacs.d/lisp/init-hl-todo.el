@@ -11,6 +11,7 @@
         `(
           ("QUESTION" font-lock-function-name-face bold)
           ("ASSUMPTION" font-lock-variable-name-face bold)
+          ("THEOREM" font-lock-variable-name-face bold)
           ("GOAL"  font-lock-builtin-face)
           ("PROOF" font-lock-builtin-face bold)
           ("TERM" font-lock-type-face bold)
