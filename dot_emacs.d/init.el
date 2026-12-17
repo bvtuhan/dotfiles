@@ -26,12 +26,9 @@
 (dolist (hook '(prog-mode-hook text-mode-hook conf-mode-hook))
   (add-hook hook #'my/enable-line-numbers))
 
-;; Runtime UI, scrolling, and IO optimizations
 (setq-default bidi-display-reordering 'left-to-right
               bidi-paragraph-direction 'left-to-right)
 (setq bidi-inhibit-bpa t
-      ;; Keep synchronous fontification so pixel-scroll-precision-mode
-      ;; does not leave multi-line Org blocks unfontified.
       redisplay-skip-fontification-on-input nil
       jit-lock-defer-time nil
       idle-update-delay 1.0
@@ -46,13 +43,11 @@
       vc-handled-backends '(Git)
       auto-revert-check-vc-info nil)
 
-;; Run GC when Emacs loses focus so active editing rarely pauses
 (add-function :after after-focus-change-function
               (lambda ()
                 (unless (frame-focus-state)
                   (garbage-collect))))
 
-;; Temporarily raise GC threshold in minibuffer to prevent Vertico/Consult stutters
 (add-hook 'minibuffer-setup-hook
           (lambda () (setq gc-cons-threshold most-positive-fixnum)))
 (add-hook 'minibuffer-exit-hook
@@ -109,7 +104,6 @@
 
 ;; font
 (defun my/set-font ()
-  "Changing the font yeah."
   (if (find-font (font-spec :family "Iosevka Fixed"))
       (set-face-attribute 'default nil :family "Iosevka Fixed" :height 120)
     (set-face-attribute 'default nil :family "monospace" :height 120)))
