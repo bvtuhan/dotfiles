@@ -46,28 +46,21 @@ end
 
 local function kill_current_buffer()
   local buf = vim.api.nvim_get_current_buf()
-  local ft = vim.bo[buf].filetype
-  if ft ~= "dired" and vim.bo[buf].buftype == "" then
-    local target_buf = vim.b[buf].parent_dired_buf
-    local target_path = vim.b[buf].parent_dired_path
-    if not target_path or target_path == "" then
-      local name = vim.api.nvim_buf_get_name(buf)
-      if name ~= "" then
-        target_path = vim.fn.fnamemodify(name, ":p:h")
-      end
+  local target = vim.b[buf].prev_buf
+  if not (target and target ~= buf and vim.api.nvim_buf_is_valid(target) and vim.bo[target].buflisted) then
+    local alt = vim.fn.bufnr("#")
+    if alt > 0 and alt ~= buf and vim.api.nvim_buf_is_valid(alt) and vim.bo[alt].buflisted then
+      target = alt
+    else
+      target = nil
     end
-    if target_buf and vim.api.nvim_buf_is_valid(target_buf) and vim.bo[target_buf].filetype == "dired" then
-      vim.api.nvim_set_current_buf(target_buf)
-      pcall(vim.api.nvim_buf_delete, buf, {})
-      return
-    elseif target_path and vim.fn.isdirectory(target_path) == 1 then
-      local ok, dired = pcall(require, "dired")
-      if ok then
-        dired.open(target_path)
-        pcall(vim.api.nvim_buf_delete, buf, {})
-        return
-      end
-    end
+  end
+  if target then
+    vim.g._closing_buf = buf
+    vim.api.nvim_set_current_buf(target)
+    pcall(vim.api.nvim_buf_delete, buf, {})
+    vim.g._closing_buf = nil
+    return
   end
   vim.cmd("bdelete")
 end
