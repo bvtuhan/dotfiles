@@ -18,7 +18,7 @@ end
 local left_buf = nil
 
 local orig_init_dired = dired_core.init_dired
-dired_core.init_dired = function(...)
+local function wrapped_init_dired(...)
   local res = orig_init_dired(...)
   local buf = vim.api.nvim_get_current_buf()
   vim.bo[buf].bufhidden = "hide"
@@ -26,6 +26,8 @@ dired_core.init_dired = function(...)
   vim.b[buf].dired_path = vim.g.current_dired_path
   return res
 end
+dired_core.init_dired = wrapped_init_dired
+dired.init = wrapped_init_dired
 
 dired.setup({
   path_separator = "/",
@@ -295,6 +297,8 @@ vim.api.nvim_create_autocmd("BufEnter", {
   callback = function(args)
     local buf = args.buf
     if vim.bo[buf].filetype == "dired" then
+      vim.bo[buf].bufhidden = "hide"
+      vim.bo[buf].buflisted = true
       local dir = vim.b[buf].dired_path
       if dir and dir ~= "" then
         vim.g.current_dired_path = dir
