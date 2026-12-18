@@ -1,0 +1,12 @@
+#+TITLE: README
+#+AUTHOR:    bvtuhan
+#+EMAIL:     jjackson.stormm@gmail.com
+
+Only dependency:
+#+BEGIN_SRC
+sudo pacman -S tree-sitter-cli
+#+END_SRC
+or if you want to compile it from source:
+#+BEGIN_SRC bash
+cargo install tree-sitter-cli
+#+END_SRC
