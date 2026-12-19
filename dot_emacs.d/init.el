@@ -82,18 +82,15 @@
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
  '(package-selected-packages
-   '(ace-window adaptive-wrap auctex cape centaur-tabs citar consult
-                copilot corfu corfu-terminal dired-sidebar
-                dired-subtree diredfl dirvish doom-modeline evil
-                evil-collection evil-goggles evil-org evil-tex general
-                hl-todo jinx marginalia markdown-mode nerd-icons
-                orderless org-contrib org-download org-fragtog
-                org-noter pdf-tools sly undo-fu undo-fu-session
-                uniline vertico yasnippet yasnippet-snippets
-                yellowbeans-theme))
+   '(ace-window adaptive-wrap auctex cape centaur-tabs citar consult copilot corfu
+                corfu-terminal dired-sidebar dired-subtree diredfl dirvish
+                doom-modeline evil evil-collection evil-goggles evil-org
+                evil-tex general hl-todo jinx marginalia markdown-mode
+                nerd-icons orderless org-contrib org-download org-fragtog
+                org-noter pdf-tools rustic sly undo-fu undo-fu-session uniline
+                vertico yasnippet yasnippet-snippets yellowbeans-theme))
  '(package-vc-selected-packages
-   '((yellowbeans-theme :url
-                        "https://github.com/bvtuhan/yellowbeans-theme-emacs"))))
+   '((yellowbeans-theme :url "https://github.com/bvtuhan/yellowbeans-theme-emacs"))))
 
 ;; theme, to update, use `package-vc-upgrade'
 (use-package yellowbeans-theme

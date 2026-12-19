@@ -1,5 +1,12 @@
 ;;; init-org.el --- Custom org setup -*- lexical-binding: t -*-
 
+;; this is only for `rustic-babel'
+(use-package rustic
+  :ensure t
+  :defer t
+  :init
+  (setq rustic-lsp-client nil))
+
 (use-package org
   :ensure nil
   :defer t
@@ -46,8 +53,10 @@
       (message "org-fragtog enabled")))
 
   (define-key org-mode-map (kbd "C-c p") #'fragtog/render-all)
+
   (require 'org-tempo)
   (require 'oc-csl)
+  (require 'rustic-babel)
 
   (setq org-preview-latex-default-process 'dvisvgm)
   (setq org-format-latex-header
