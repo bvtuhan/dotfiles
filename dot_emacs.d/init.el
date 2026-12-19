@@ -86,19 +86,13 @@
   (load-theme 'yellowbeans t))
 
 ;; font
-(defun my/set-font ()
+(defun set-font ()
   (if (find-font (font-spec :family "Iosevka Fixed"))
       (set-face-attribute 'default nil :family "Iosevka Fixed" :height 120)
     (set-face-attribute 'default nil :family "monospace" :height 120)))
 
 (when (display-graphic-p)
-  (my/set-font))
-(custom-set-faces
- ;; custom-set-faces was added by Custom.
- ;; If you edit it by hand, you could mess it up, so be careful.
- ;; Your init file should contain only one such instance.
- ;; If there is more than one, they won't work right.
- )
+  (set-font))
 
 (require 'init-completion)
 (require 'init-dired)
