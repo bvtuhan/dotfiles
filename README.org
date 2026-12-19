@@ -1,3 +1,6 @@
+:PROPERTIES:
+:ID:       1740d7de-2c18-4040-8ee2-d37845fe8151
+:END:
 #+title:     Dotfiles Setup
 #+author:    bvtuhan
 #+email:     jjackson.stormm@gmail.com
@@ -7,7 +10,11 @@ using =Emacs=, and =fish=.
 
 #+CAPTION: Desktop Overview
 #+NAME:   fig:screenshot-desktop
-[[./screenshots/screenshot_desktop.png]]
+[[./images/screenshot_desktop.png]]
+
+#+CAPTION: Emacs Startup Screen
+#+NAME:   fig:screenshot-emacs-startup-screen
+[[file:images/2026-12-19_01-47-09_screenshot.png]]
 
 ** Setup
 
