@@ -14,6 +14,7 @@
           ("THEOREM" font-lock-variable-name-face bold)
           ("GOAL"  font-lock-builtin-face)
           ("PROOF" font-lock-builtin-face bold)
+          ("MOTIVATION" font-lock-builtin-face bold)
           ("TERM" font-lock-type-face bold)
           ("DEFINITION" font-lock-type-face bold)
           ("TODO" warning bold)
@@ -30,7 +31,6 @@
           ("DELETEME" error bold)
           ("PROBLEM" error bold)
           ("BAD" error bold)
-          ("KILLME" error bold)
           ("BUG" error bold)
           ("FIXME" error bold))))
 
