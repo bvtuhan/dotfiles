@@ -1,15 +1,12 @@
-;;; $DOOMDIR/packages.el
+;;; $DOOMDIR/packages.el -*- lexical-binding: t; no-byte-compile: t -*-
+
+(package! yellowbeans-theme
+  :recipe (:host github
+           :repo "bvtuhan/yellowbeans-theme-emacs"))
 
 (package! copilot
-  :recipe (:host github :repo "copilot-emacs/copilot.el" :files ("*.el")))
+  :recipe (:host github
+           :repo "copilot-emacs/copilot.el"
+           :files ("*.el")))
 
-(package! org-download)
-
-(package! ob-rust)
-
-(package! jinx)
-
-(package! org-fragtog)
-
-(package! eglot-booster
-  :recipe (:host github :repo "jdtsmith/eglot-booster"))
+(package! dired-sidebar)

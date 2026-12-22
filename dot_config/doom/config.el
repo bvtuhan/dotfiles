@@ -1,173 +1,238 @@
 ;;; $DOOMDIR/config.el -*- lexical-binding: t; -*-
 
-;; Includes
-(load! "pconfig.el")
-
-;; whoami
-(setq user-full-name "bvtuhan"
-      user-mail-address "jjackson.stormm@gmail.com")
-
-;; default cc-mode smh
-(setq c-basic-offset 4)
-(setq c-ts-mode-indent-offset 4)
-
-;; flycheck 
-(global-flycheck-mode +1)
-
-;; no start message
-(setq inhibit-startup-message t)
-(setq initial-scratch-message "")
-(setq initial-major-mode 'text-mode)
-
-;; quieter UI
-(menu-bar-mode -1)
-(tool-bar-mode -1)
-(scroll-bar-mode -1)
-(tooltip-mode -1)
-(blink-cursor-mode 0)
-(setq display-line-numbers-type 'relative)
-
-;; evil
-(setq evil-insert-state-cursor 'box) 
-
-;; behavior
-(setq suggest-key-bindings nil)
-(setq native-comp-async-report-warnings-errors nil)
-(setq org-startup-with-inline-images t)
-(setq auto-save-default t)
-(setq select-enable-clipboard t)
-(setq echo-keystrokes 0.1)
-
-;; convenience
-(save-place-mode 1)
-(global-auto-revert-mode 1)
-
-;; org
-(add-hook 'org-mode-hook #'turn-on-auto-fill)
-(add-hook 'org-mode-hook #'hl-todo-mode)
-(setq org-directory "~/org/")
-(setq org-agenda-files '("~/org/agenda.org"))
-(setq org-latex-pdf-process
-      '("latexmk -pdflua -interaction=nonstopmode -shell-escape -bibtex %f"))
-(setq org-cite-export-processors
-      '((latex biblatex)))
-(unless (boundp 'org-latex-classes)
-  (setq org-latex-classes nil))
-
-;; cite cheat sheet:
-;; [cite:@alan1938]         ; \autocite{alan1938}
-;; [cite/text:@alan1938]    ; \textcite{alan1938}
-;; [cite/author:@alan1938]  ; \citeauthor{alan1938}
-(add-to-list 'org-latex-classes
-             '("article"
-               "\\documentclass[11pt,a4paper]{article}
-\\usepackage[utf8]{inputenc}
-\\usepackage[T1]{fontenc}
-\\usepackage[english]{babel}
-\\usepackage{fixltx2e}
-\\usepackage{graphicx}
-\\usepackage{longtable}
-\\usepackage{float}
-\\usepackage{wrapfig}
-\\usepackage{rotating}
-\\usepackage[normalem]{ulem}
-\\usepackage{amsmath}
-\\usepackage{textcomp}
-\\usepackage{marvosym}
-\\usepackage{wasysym}
-\\usepackage{amssymb}
-\\usepackage{hyperref}
-\\usepackage{mathpazo}
-\\usepackage{color}
-\\usepackage{enumerate}
-\\usepackage[inline]{enumitem}
-\\definecolor{bg}{rgb}{0.95,0.95,0.95}
-\\tolerance=1000
-      [NO-DEFAULT-PACKAGES]
-      [PACKAGES]
-      [EXTRA]
-\\linespread{1.1}
-\\hypersetup{pdfborder=0 0 0}"
-               ("\\section{%s}" . "\\section*{%s}")
-               ("\\subsection{%s}" . "\\subsection*{%s}")
-               ("\\subsubsection{%s}" . "\\subsubsection*{%s}")
-               ("\\paragraph{%s}" . "\\paragraph*{%s}")))
-
-;; theme: https://github.com/bvtuhan/yellowbeans-theme-emacs
 (setq doom-theme 'yellowbeans)
 
-;; set default shell
-(cond
- ((eq system-type 'windows-nt)
-  (setq shell-file-name "powershell.exe"))
- (t
-  (setq shell-file-name
-        (or (executable-find "fish")
-            (executable-find "bash")
-            (executable-find "sh")))))
+(setq shell-file-name (executable-find "bash"))
+(setq-default explicit-shell-file-name "/bin/fish")
 
-;; custom-font
-(if (find-font (font-spec :family "Iosevka Fixed"))
-    (setq doom-font (font-spec :family "Iosevka Fixed" :size 16))
-  (setq doom-font (font-spec :family "monospace" :size 16)))
+(setq doom-font
+      (font-spec :family "Iosevka Fixed" :size 24))
 
-;; keybindings
-(global-set-key (kbd "M-m") 'shell-command)
-(map! "C-/" #'comment-dwim)
-(after! pdf-view
-  (map! :map pdf-view-mode-map
-        :n "i" #'org-noter-insert-note))
+(setq display-line-numbers-type 'relative)
 
-;;; tramp remote ssh connection
-(after! tramp
-  (add-to-list 'tramp-remote-path 'tramp-own-remote-path)
-  (add-to-list 'tramp-remote-path "/home/debian/.cargo/bin"))
+(blink-cursor-mode -1)
 
-;;; eglot lsp
+(setq evil-insert-state-cursor 'box)
 
-;; probably cargo-cult tweaks but anyway
-(setq read-process-output-max (* 1024 1024)
-      process-adaptive-read-buffering nil
-      gc-cons-percentage 0.2
-      gc-cons-threshold (* 100 1024 1024))
+(setq make-backup-files nil
+      create-lockfiles nil
+      initial-scratch-message ""
+      initial-major-mode 'text-mode
+      find-file-visit-truename t
+      ring-bell-function #'ignore
+      suggest-key-bindings nil
+      select-enable-clipboard t
+      echo-keystrokes 0.1
+      kill-do-not-save-duplicates t
+      auto-save-default t)
 
-;; please do not autoload it in programming buffers
-;; flycheck is adequate in most cases
-(advice-add #'lsp! :override #'ignore)
+(setq-default indent-tabs-mode nil
+              tab-width 4
+              fill-column 70
+              word-wrap t
+              truncate-lines t)
 
-;; rustic mode overwrites the default lsp settings,
-;; need to explicitly disable the lsp
-(after! rustic
-  (setq rustic-lsp-setup-p nil
-        rustic-cargo-bin "cargo"
-        rustic-lsp-client nil)
-  (remove-hook 'rustic-mode-hook #'rustic-setup-lsp)
-  (add-hook 'rustic-mode-hook #'flycheck-mode)
-  (with-eval-after-load 'flycheck
-    (push 'rustic-clippy flycheck-checkers)))
+(after! cc-mode
+  (setq c-default-style "linux"
+        c-basic-offset 4))
 
-;; some tweaks
-;; note that eglot does not invent settings, 
-;; it passes them directly to language servers.
+(setq-default bidi-display-reordering 'left-to-right
+              bidi-paragraph-direction 'left-to-right)
+
+(setq bidi-inhibit-bpa t)
+
+(setq fast-but-imprecise-scrolling nil
+      auto-window-vscroll nil
+      scroll-conservatively 101
+      scroll-margin 0
+      cursor-in-non-selected-windows nil
+      highlight-nonselected-windows nil
+      redisplay-skip-fontification-on-input nil
+      jit-lock-defer-time nil
+      idle-update-delay 1.0
+      inhibit-compacting-font-caches t)
+
+(setq vc-handled-backends '(Git)
+      auto-revert-check-vc-info nil)
+
+(add-hook 'before-save-hook #'delete-trailing-whitespace)
+
+(setq electric-pair-delete-adjacent-pairs t
+      show-paren-delay 0
+      electric-pair-inhibit-predicate
+      (lambda (char)
+        (or (minibufferp)
+            (electric-pair-default-inhibit char))))
+(electric-pair-mode 1)
+
+;; == keybindings ==
+(defun custom/open-eshell-horizontal ()
+  (interactive)
+  (split-window-below)
+  (other-window 1)
+  (eshell))
+
+(defun custom/switch-to-scratch-buffer ()
+  (interactive)
+  (split-window-right)
+  (other-window 1)
+  (switch-to-buffer (get-buffer-create "*scratch*")))
+
+(setq which-key-idle-delay 0.3)
+(map! "M-m" #'shell-command
+      "C-/" #'comment-dwim
+      "C-=" #'text-scale-increase
+      "C--" #'text-scale-decrease)
+(map! :m "K" #'eldoc-doc-buffer
+      :m "?" #'consult-line)
+(map! :leader
+      :desc "Open eshell below" "/" #'custom/open-eshell-horizontal
+      :desc "Open scratch buffer" "x" #'custom/switch-to-scratch-buffer)
+(after! evil
+  (map! :map evil-window-map
+        "a"   #'ace-window
+        "w"   #'ace-window
+        "C-w" #'ace-window
+        "h"   #'centaur-tabs-backward
+        "l"   #'centaur-tabs-forward))
+
+
+(after! centaur-tabs
+  (setq centaur-tabs-style "bar"
+        centaur-tabs-height 32
+        centaur-tabs-set-icons t
+        centaur-tabs-set-modified-marker t
+        centaur-tabs-show-navigation-buttons t))
+
+;; Disable diff-hl-dired-mode (Dirvish already provides vc-state, and
+;; diff-hl-dired leaks processes/pipes on Emacs 31 with dired-sidebar).
+(remove-hook 'dired-mode-hook #'+vc-gutter-enable-maybe-h)
+
+;; == package configurations ==
+
+(setq doom-modeline-icon nil)
+(after! doom-modeline
+  (doom-modeline-def-modeline 'my-line
+    '(bar modals matches buffer-info buffer-position selection-info)
+    '(buffer-encoding major-mode process vcs))
+  (doom-modeline-set-modeline 'my-line 'default))
+
+(use-package! copilot
+  :defer t
+  :bind (:map copilot-completion-map
+              ("<tab>"   . copilot-accept-completion)
+              ("TAB"     . copilot-accept-completion)
+              ("C-TAB"   . copilot-accept-completion-by-word)
+              ("C-<tab>" . copilot-accept-completion-by-word))
+  :config
+  (defun copilot--infer-indentation-offset ()
+    (or (bound-and-true-p tab-width) 4)))
+
+(after! corfu
+  (setq corfu-cycle t
+        corfu-auto t
+        corfu-auto-prefix 2
+        corfu-auto-delay 0.1
+        corfu-quit-at-boundary t
+        corfu-quit-no-match t
+        corfu-preview-current nil
+        corfu-preselect 'prompt))
+
+(after! corfu-popupinfo
+  (setq corfu-popupinfo-delay '(0.25 . 0.1)
+        corfu-popupinfo-hide nil))
+
+(after! vertico
+  (setq vertico-resize nil
+        vertico-count 17
+        vertico-cycle t)
+
+  (map! :map vertico-map
+        "C-j" #'vertico-next
+        "C-k" #'vertico-previous))
+
+(after! cape
+  (setq cape-dabbrev-buffer-function #'current-buffer))
+
+(after! hl-todo
+  (setq hl-todo-highlight-punctuation ":"
+        hl-todo-keyword-faces
+        '(("NOTSURE"     warning bold)
+          ("TODO" warning bold)
+          ("NOTE"        font-lock-string-face bold)
+          ("HACK"        font-lock-constant-face bold)
+          ("DEPRECATED"  font-lock-doc-face bold)
+          ("DELETEME"    error bold)
+          ("BAD"         error bold)
+          ("BUG"         error bold)
+          ("FIXME"       error bold))))
+
+(after! eshell
+  (map! :map eshell-mode-map
+        :i "RET"      #'eshell-send-input
+        :i "<return>" #'eshell-send-input))
+
+(after! flycheck
+  (advice-add #'flycheck--report-no-checker :override #'ignore)
+  (map! :map flycheck-mode-map
+        "M-n" #'flycheck-next-error
+        "M-N" #'flycheck-previous-error))
+
+(after! flyspell
+  (setq flyspell-prog-text-faces
+        (append flyspell-prog-text-faces
+                '(eglot-semantic-comment
+                  eglot-semantic-string
+                  eglot-semantic-documentation)))
+  ;; FIX: Eglot's `add-face-text-property' turns the `face' property into a
+  ;; list (e.g. `(eglot-semantic-comment font-lock-comment-face)'), which makes
+  ;; Emacs's `memq' check in `flyspell-generic-progmode-verify' always return nil.
+  (defadvice! +flyspell--progmode-verify-face-list-a ()
+    :override #'flyspell-generic-progmode-verify
+    (cl-flet ((has-prog-face (pos)
+                (let ((faces (ensure-list (get-text-property pos 'face))))
+                  (cl-some (lambda (f) (memq f flyspell-prog-text-faces)) faces))))
+      (or (has-prog-face (point))
+          (and (not (eql (point) (point-min)))
+               (has-prog-face (1- (point))))))))
+
+;; == quiet non-error logs ==
+(setq warning-minimum-level :error
+      warning-minimum-log-level :error
+      yas-verbosity 1)
+(byte-compile-disable-warning 'obsolete)
+
+(after! ispell
+  (setq ispell-quietly t)
+  (defadvice! +ispell--silence-init-a (fn &rest args)
+    :around #'ispell-init-process
+    (let ((inhibit-message t)
+          (message-log-max nil))
+      (apply fn args))))
+
 (after! eglot
-  (use-package! eglot-booster
-    :config
-    (setq eglot-booster-io-only t)
-    (eglot-booster-mode 1))
-  (setq eglot-autoshutdown nil
-        eglot-workspace-configuration
-        ;; for rust-analyzer see https://rust-analyzer.github.io/manual.html
-        ;; "completion.autoimport.enable", "inlayHints", "cargo.checkOnSave"
-        '(:rust-analyzer
-          (:completion (:autoimport (:enable t))
-           :inlayHints (:enable t)
-           :cargo (:checkOnSave t))))
+  (setq eglot-report-progress nil)
+  (advice-add #'eglot--message :override #'ignore))
 
-  ;; disable eglot semantic tokens, tree-sitter is sufficient
-  ;; also enable the inlay hints becuase i mean why not
-  (add-hook 'eglot-managed-mode-hook
+(use-package! dired-sidebar
+  :commands (dired-sidebar-toggle-sidebar
+             dired-sidebar-show-sidebar)
+  :init
+  (map! "C-x C-n" #'dired-sidebar-toggle-sidebar)
+  (add-hook 'dired-sidebar-mode-hook
             (lambda ()
-              (eglot-inlay-hints-mode)
-              (eglot-semantic-tokens-mode -1)))
-
-  (add-hook 'before-save-hook #'eglot-format-buffer))
+              (unless (file-remote-p default-directory)
+                (auto-revert-mode 1))))
+  :config
+  (setq dired-sidebar-toggle-hidden-commands
+        '(toggle-window-split rotate-windows)
+        dired-sidebar-subtree-line-prefix "__"
+        dired-sidebar-use-term-integration nil
+        dired-sidebar-use-custom-font t
+        dired-sidebar-no-delete-other-windows t)
+  (advice-remove 'balance-windows
+                 #'dired-sidebar-advice-hide-temporarily)
+  (map! :map dired-sidebar-mode-map
+        :n "l"   #'dired-sidebar-find-file
+        :n "h"   #'dired-sidebar-up-directory
+        :n "RET" #'dired-sidebar-find-file))

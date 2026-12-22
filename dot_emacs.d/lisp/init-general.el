@@ -104,6 +104,10 @@
            :which-key "Search project")
     "sd" '((lambda ()
              (interactive)
+             (consult-ripgrep default-directory))
+           :which-key "Search current directory")
+    "sD" '((lambda ()
+             (interactive)
              (consult-ripgrep
               (read-directory-name "Search directory: ")))
            :which-key "Search directory")

@@ -57,52 +57,52 @@ opt.fillchars = { eob = " " }
 local group = vim.api.nvim_create_augroup("UserCore", { clear = true })
 
 vim.api.nvim_create_autocmd("TextYankPost", {
-  group = group,
-  callback = function()
-    vim.hl.on_yank({ timeout = 100 })
-  end,
+    group = group,
+    callback = function()
+        vim.hl.hl_op({ timeout = 100 })
+    end,
 })
 
 vim.api.nvim_create_autocmd("BufReadPost", {
-  group = group,
-  callback = function(args)
-    local mark = vim.api.nvim_buf_get_mark(args.buf, '"')
-    local count = vim.api.nvim_buf_line_count(args.buf)
-    if mark[1] > 0 and mark[1] <= count then
-      pcall(vim.api.nvim_win_set_cursor, 0, mark)
-    end
-  end,
+    group = group,
+    callback = function(args)
+        local mark = vim.api.nvim_buf_get_mark(args.buf, '"')
+        local count = vim.api.nvim_buf_line_count(args.buf)
+        if mark[1] > 0 and mark[1] <= count then
+            pcall(vim.api.nvim_win_set_cursor, 0, mark)
+        end
+    end,
 })
 
 vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter", "CursorHold" }, {
-  group = group,
-  callback = function()
-    if vim.fn.getcmdwintype() == "" then
-      vim.cmd("checktime")
-    end
-  end,
+    group = group,
+    callback = function()
+        if vim.fn.getcmdwintype() == "" then
+            vim.cmd("checktime")
+        end
+    end,
 })
 
 vim.api.nvim_create_autocmd("WinEnter", {
-  group = group,
-  callback = function()
-    vim.wo.cursorline = true
-  end,
+    group = group,
+    callback = function()
+        vim.wo.cursorline = true
+    end,
 })
 
 vim.api.nvim_create_autocmd("WinLeave", {
-  group = group,
-  callback = function()
-    vim.wo.cursorline = false
-  end,
+    group = group,
+    callback = function()
+        vim.wo.cursorline = false
+    end,
 })
 
 vim.api.nvim_create_autocmd("TermOpen", {
-  group = group,
-  callback = function()
-    vim.wo.number = false
-    vim.wo.relativenumber = false
-    vim.wo.signcolumn = "no"
-    vim.cmd.startinsert()
-  end,
+    group = group,
+    callback = function()
+        vim.wo.number = false
+        vim.wo.relativenumber = false
+        vim.wo.signcolumn = "no"
+        vim.cmd.startinsert()
+    end,
 })

@@ -26,8 +26,7 @@
     (string-join
      (mapcar #'capitalize
              (split-string
-              (file-name-sans-extension file-name)
-              "[-_]+" t))
+              (file-name-sans-extension file-name) "[-_]+" t))
      " "))
   (define-auto-insert
     "\\.org\\'"
