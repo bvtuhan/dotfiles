@@ -108,8 +108,6 @@
         centaur-tabs-set-modified-marker t
         centaur-tabs-show-navigation-buttons t))
 
-;; Disable diff-hl-dired-mode (Dirvish already provides vc-state, and
-;; diff-hl-dired leaks processes/pipes on Emacs 31 with dired-sidebar).
 (remove-hook 'dired-mode-hook #'+vc-gutter-enable-maybe-h)
 
 ;; == package configurations ==
@@ -188,9 +186,6 @@
                 '(eglot-semantic-comment
                   eglot-semantic-string
                   eglot-semantic-documentation)))
-  ;; FIX: Eglot's `add-face-text-property' turns the `face' property into a
-  ;; list (e.g. `(eglot-semantic-comment font-lock-comment-face)'), which makes
-  ;; Emacs's `memq' check in `flyspell-generic-progmode-verify' always return nil.
   (defadvice! +flyspell--progmode-verify-face-list-a ()
     :override #'flyspell-generic-progmode-verify
     (cl-flet ((has-prog-face (pos)
@@ -216,7 +211,8 @@
 
 (after! eglot
   (setq eglot-report-progress nil)
-  (advice-add #'eglot--message :override #'ignore))
+  (advice-add #'eglot--message :override #'ignore)
+  (add-hook 'eglot-managed-mode-hook #'eglot-inlay-hints-mode))
 
 (use-package! dired-sidebar
   :commands (dired-sidebar-toggle-sidebar
