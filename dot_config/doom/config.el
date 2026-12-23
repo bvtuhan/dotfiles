@@ -36,6 +36,10 @@
   (setq c-default-style "linux"
         c-basic-offset 4))
 
+(after! c-ts-mode
+  (setq c-ts-mode-indent-style 'linux
+        c-ts-mode-indent-offset 4))
+
 (setq-default bidi-display-reordering 'left-to-right
               bidi-paragraph-direction 'left-to-right)
 

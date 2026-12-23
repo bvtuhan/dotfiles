@@ -141,8 +141,48 @@
   :hook
   (eshell-mode . corfu-mode)
   :custom
-  (eshell-scroll-to-bottom-on-input t)
-  (eshell-kill-processes-on-exit t))
+  (eshell-scroll-to-bottom-on-input 'all)
+  (eshell-scroll-to-bottom-on-output 'all)
+  (eshell-kill-processes-on-exit t)
+  (eshell-hist-ignoredups t)
+  (eshell-history-size 10000)
+  (eshell-glob-case-insensitive t)
+  (eshell-error-if-no-glob t)
+  ;; copied from doom
+  (eshell-highlight-prompt nil)
+  (eshell-prompt-regexp "^.* λ ")
+  ;; copied from doom
+  (eshell-banner-message
+   '(concat
+     (propertize
+      (format " %s " (buffer-name))
+      'face 'mode-line-highlight)
+     " "
+     (propertize
+      (current-time-string)
+      'face 'font-lock-keyword-face)
+     "\n"))
+
+  :config
+  ;; copied from doom
+  (defun eshell-prompt ()
+    (concat
+     (unless (bobp) "\n")
+     (propertize
+      (abbreviate-file-name (eshell/pwd))
+      'face 'font-lock-constant-face)
+     (propertize
+      " λ"
+      'face (if (zerop (or eshell-last-command-status 0))
+                'success
+              'error))
+     " "))
+  (setq eshell-prompt-function #'eshell-prompt)
+  (with-eval-after-load 'evil
+    (evil-define-key 'insert eshell-mode-map
+      (kbd "RET") #'eshell-send-input
+      (kbd "<return>") #'eshell-send-input)))
+
 
 ;;             UI
 ;;              │
