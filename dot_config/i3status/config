@@ -1,76 +1,77 @@
 general {
-        output_format = "none"
-        colors = false
-        interval = 5
+    output_format = "i3bar"
+    colors = true
+    color_good = "#A3BE8C"
+    color_degraded = "#EBCB8B"
+    color_bad = "#BF616A"
+    interval = 5
 }
 
-order += "ipv6"
-order += "disk /"
-order += "run_watch DHCP"
-# order += "run_watch VPNC"
-# order += "path_exists VPN"
-order += "wireless wlan0"
-order += "ethernet eth0"
-order += "battery 0"
+# Network
+order += "wireless _first_"
+order += "ethernet _first_"
+
+# System resources
+order += "cpu_usage"
 order += "memory"
-order += "load"
+order += "disk /"
+
+# Power
+order += "battery 0"
+
+# Date and time
 order += "tztime berlin"
 
-wireless wlan0 {
-        format_up = "W: (%quality at %essid, %bitrate) %ip"
-        format_down = "W: down"
+
+wireless _first_ {
+    format_up = "WIFI: %quality"
+    format_down = "WIFI: DOWN"
 }
 
-ethernet eth0 {
-        format_up = "E: %ip (%speed)"
-        format_down = "E: down"
+ethernet _first_ {
+    format_up = "ETH: UP"
+    format_down = "ETH: DOWN"
 }
 
-battery 0 {
-        format = "%status %percentage %remaining %emptytime"
-        format_down = "No battery"
-        status_chr = "⚡ CHR"
-        status_bat = "🔋 BAT"
-        status_unk = "? UNK"
-        status_full = "☻ FULL"
-        status_idle = "☻ IDLE"
-        path = "/sys/class/power_supply/BAT%d/uevent"
-        low_threshold = 10
-}
-
-run_watch DHCP {
-        pidfile = "/var/run/dhclient*.pid"
-}
-
-run_watch VPNC {
-        # file containing the PID of a vpnc process
-        pidfile = "/var/run/vpnc/pid"
-}
-
-path_exists VPN {
-        # path exists when a VPN tunnel launched by nmcli/nm-applet is active
-        path = "/proc/sys/net/ipv4/conf/tun0"
-}
-
-tztime berlin {
-        format = "%Y-%m-%d %H:%M:%S %Z"
-        timezone = "Europe/Berlin"
-}
-
-load {
-        format = "%5min"
+cpu_usage {
+    format = "CPU: %usage"
+    max_threshold = 85
 }
 
 memory {
-        format = "%used"
-        threshold_degraded = "10%"
-        format_degraded = "MEMORY: %free"
+    format = "RAM: %used / %total"
+    format_degraded = "RAM: %available available"
+
+    memory_used_method = "memavailable"
+
+    threshold_degraded = "15%"
+    threshold_critical = "5%"
 }
 
 disk "/" {
-        format = "%free"
+    format = "SSD: %avail"
+    low_threshold = 10
+    threshold_type = "percentage_avail"
 }
 
-read_file uptime {
-        path = "/proc/uptime"
+battery 0 {
+    format = "%status: %percentage (%remaining)"
+    format_down = ""
+
+    status_chr = "CHR"
+    status_bat = "BAT"
+    status_unk = "UNK"
+    status_full = "FULL"
+    status_idle = "IDLE"
+
+    path = "/sys/class/power_supply/BAT%d/uevent"
+
+    last_full_capacity = true
+    low_threshold = 15
+    threshold_type = "percentage"
+}
+
+tztime berlin {
+    format = "%a %Y-%m-%d %H:%M"
+    timezone = "Europe/Berlin"
 }
