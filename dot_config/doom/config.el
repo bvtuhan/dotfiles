@@ -6,7 +6,7 @@
 (setq-default explicit-shell-file-name "/bin/fish")
 
 (setq doom-font
-      (font-spec :family "Iosevka Fixed" :size 24))
+      (font-spec :family "Iosevka Fixed" :size 16))
 
 (setq display-line-numbers-type 'relative)
 
@@ -180,20 +180,12 @@
         "M-n" #'flycheck-next-error
         "M-N" #'flycheck-previous-error))
 
+(add-hook 'text-mode-hook #'flyspell-mode)
+(add-hook 'prog-mode-hook #'flyspell-prog-mode)
 (after! flyspell
-  (setq flyspell-prog-text-faces
-        (append flyspell-prog-text-faces
-                '(eglot-semantic-comment
-                  eglot-semantic-string
-                  eglot-semantic-documentation)))
-  (defadvice! +flyspell--progmode-verify-face-list-a ()
-    :override #'flyspell-generic-progmode-verify
-    (cl-flet ((has-prog-face (pos)
-                (let ((faces (ensure-list (get-text-property pos 'face))))
-                  (cl-some (lambda (f) (memq f flyspell-prog-text-faces)) faces))))
-      (or (has-prog-face (point))
-          (and (not (eql (point) (point-min)))
-               (has-prog-face (1- (point))))))))
+  (map! :map flyspell-mode-map
+        "C-." nil
+        "C-," nil))
 
 ;; == quiet non-error logs ==
 (setq warning-minimum-level :error
@@ -202,12 +194,7 @@
 (byte-compile-disable-warning 'obsolete)
 
 (after! ispell
-  (setq ispell-quietly t)
-  (defadvice! +ispell--silence-init-a (fn &rest args)
-    :around #'ispell-init-process
-    (let ((inhibit-message t)
-          (message-log-max nil))
-      (apply fn args))))
+  (setq ispell-quietly t))
 
 (after! eglot
   (setq eglot-report-progress nil)
