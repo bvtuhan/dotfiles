@@ -49,10 +49,11 @@
          "#+SLUG: \n"
          "#+aliases[]: \n"
          "#+unlisted: true\n"
-         "#+password: \n"
-         "#+bibliography: references.bib\n\n\n"
-         "* References\n"
-         "#+print_bibliography:"))))
+         "#+password: \n\n\n"
+         ;; "#+bibliography: references.bib\n\n\n"
+         ;; "* References\n"
+         ;; "#+print_bibliography:"
+         ))))
 
   (define-auto-insert
     "\\.el\\'"
