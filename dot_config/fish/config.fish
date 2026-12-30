@@ -22,6 +22,7 @@ alias suspend='sudo systemctl suspend'
 
 # application aliases
 alias geforcenow='flatpak run com.nvidia.geforcenow'
+alias exec-kanshi='kanshi -c ~/.config/kanshi/config'
 
 # dual emacs setup
 fish_add_path ~/.config/emacs/bin
