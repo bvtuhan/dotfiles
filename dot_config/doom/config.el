@@ -204,11 +204,9 @@
   ;; (advice-add #'eglot--message :override #'ignore)
   (add-hook 'eglot-managed-mode-hook #'eglot-inlay-hints-mode))
 
-(after! rustic-mode
-  (add-hook 'rustic-mode-hook
-            (lambda ()
-              (setq-local
-               flycheck-eglot-disable-diagnostics-pull t))))
+(add-hook 'rustic-mode-hook
+          (lambda ()
+            (setq-local flycheck-eglot-disable-diagnostics-pull t)))
 
 (use-package! dired-sidebar
   :commands (dired-sidebar-toggle-sidebar
