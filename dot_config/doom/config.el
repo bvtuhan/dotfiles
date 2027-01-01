@@ -199,14 +199,23 @@
 (after! ispell
   (setq ispell-quietly t))
 
+
 (after! eglot
   (setq eglot-report-progress nil)
   ;; (advice-add #'eglot--message :override #'ignore)
-  (add-hook 'eglot-managed-mode-hook #'eglot-inlay-hints-mode))
+  (add-hook 'eglot-managed-mode-hook #'eglot-inlay-hints-mode)
+
+  ;; `eglot-code-actions' is deprecated, switching to `refactor.el'
+  (map! :leader
+        :desc "Code actions" "c a" #'refactor
+        :desc "Rename symbol" "c r" #'refactor-rename))
 
 (add-hook 'rustic-mode-hook
           (lambda ()
-            (setq-local flycheck-eglot-disable-diagnostics-pull t)))
+            (require 'eglot)
+            (setq-local eglot-ignored-server-capabilities
+                        (cons :diagnosticProvider
+                              eglot-ignored-server-capabilities))))
 
 (use-package! dired-sidebar
   :commands (dired-sidebar-toggle-sidebar
