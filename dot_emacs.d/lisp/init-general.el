@@ -85,11 +85,12 @@
     (switch-to-buffer (get-buffer-create "*scratch*")))
 
   (my/leader-keys
-    "/" '(custom/open-eshell-horizontal :which-key "Open eshell in a vertical window") ;; cargo-cult for me
-    "x" '(custom/switch-to-scratch-buffer :which-key "Open scratch buffer")
+    "SPC" '(project-find-file :which-key "Find file in project") ;; copied from doom-emacs
+    "/"   '(custom/open-eshell-horizontal :which-key "Open eshell in a vertical window") ;; cargo-cult for me
+    "x"   '(custom/switch-to-scratch-buffer :which-key "Open scratch buffer")
 
     ;; search with consult
-    "s"   '(:ignore t :which-key "search")
+    "s"  '(:ignore t :which-key "search")
     "ss" '(consult-line :which-key "Search current buffer")
     "sS" '(consult-line-multi :which-key "Search all buffers")
     "so" '(consult-outline :which-key "Search outline")
